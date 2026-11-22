@@ -1,0 +1,7 @@
+Step 1: Compliance operations inbox ingests 300 retail customer KYC dossiers daily containing passports, utility bills, and bank statements (Volume: 300 per day, Owner: KYC Operations / Alex).
+Step 2: Analyst performs identity verification in Trulioo API and checks OFAC sanctions list on World-Check portal (System: Trulioo API / World-Check, takes 15 minutes per dossier).
+Step 3: Document verification fails on non-Latin alphabets and laminated ID glare in 14% of cases (Risk: optical reflection causing false fraud alerts).
+Step 4: Enhanced Due Diligence (EDD) is manually triggered for politically exposed persons (PEPs) via Jira Service Management ticket (Owner: Compliance Lead).
+Step 5: Core banking profile creation is blocked because the legacy AS400 mainframe green-screen terminal requires dedicated Citrix VPN tokens (Blocker: Infrastructure Security / Ryan).
+Step 6: Token Economics calculation: Multimodal vision agent consumes ~3,500 input tokens and ~800 output tokens per dossier ($0.0035 per customer vs $9.50 manual review cost).
+Step 7: Conversational SDD Gap: No threshold documented for accepting expired secondary utility bills issued within 90 days.

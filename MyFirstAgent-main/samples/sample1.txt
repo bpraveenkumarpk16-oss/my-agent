@@ -1,0 +1,8 @@
+Step 1: Customer support mailbox receives 280 refund and chargeback claims daily via Zendesk ticket queue (Volume: 280 per day, Owner: CS Operations / Elena).
+Step 2: Support agent verifies transaction reference in Stripe Gateway and cross-checks order delivery date in Magento Commerce (System: Stripe / Magento, takes 7 minutes per claim).
+Step 3: If refund amount is under $75 and transaction occurred within 30 days, rule-based auto-refund applies without manager approval (System: Magento Rule Engine).
+Step 4: Claims exceeding $75 or flagged with Sift Fraud score > 60 require manual review by Finance Risk Analyst (Risk: 9% false-positive fraud rate causing customer friction, Owner: Risk Team / Marcus).
+Step 5: Direct bank chargeback settlement is blocked because NetSuite ERP Sandbox REST API credentials expired on 12 Nov (Blocker: Finance Systems / Priya, waiting on token renewal).
+Step 6: Token Economics: Agentic triage and fraud check consumes ~1,800 input tokens and ~450 output tokens per claim ($0.0007 per request vs $2.90 manual analyst cost).
+Step 7: Conversational SDD Gap: No documented business rule for handling foreign exchange rate differences on multi-currency chargebacks.
+Step 8: Exception handling: Disputed merchant returns are logged in Google Sheets without automated audit trails (Owner: Merchant Services Team).

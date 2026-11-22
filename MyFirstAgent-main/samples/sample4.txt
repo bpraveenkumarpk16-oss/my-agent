@@ -1,0 +1,4 @@
+Step 1: Warehouse supervisor receives daily barcode scanner discrepancy CSV with 40 variance rows (Volume: 40 per day, Owner: Inventory Lead / Carlos).
+Step 2: Cross-reference physical item count against Oracle WMS inventory ledger; adjustments under 5 units auto-posted (System: Oracle WMS).
+Step 3: Discrepancies greater than 5 units require floor recount before 5:00 PM cutoff (Risk: recount delay halts next-day logistics dispatch, Owner: Carlos).
+Step 4: Token Economics: Parsing and reconciliation requires ~950 input tokens and ~250 output tokens ($0.0004 per variance report vs $1.50 supervisor manual time).

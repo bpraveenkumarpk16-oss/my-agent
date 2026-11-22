@@ -1,0 +1,7 @@
+Step 1: Patient referral documents arrive via unmonitored fax server and web portal from multiple regional clinics.
+Step 2: Intake staff manually retypes patient insurance policy numbers, ICD-10 diagnostic codes, and requested procedure descriptions into electronic health records.
+Step 3: Eligibility verification is currently blocked because portal login credentials and MFA keys were never provided to the automation team (Blocker: no owner listed, no contact given).
+Step 4: Prior authorization submission fails frequently due to illegible physician clinical notes and unsupported attachment formats (Risk: insurance claim denials with high financial penalty).
+Step 5: Approval status is checked by staff calling payer phone centers with hold times exceeding 45 minutes per inquiry.
+Step 6: Token Economics: Token counts, model context size, and daily transaction volumes have not been tracked or calculated.
+Step 7: Conversational SDD Gap: Not enough information provided regarding clinical emergency bypass procedures, patient data privacy (HIPAA) compliance rules, or escalation managers.

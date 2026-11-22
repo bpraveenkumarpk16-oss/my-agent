@@ -1,0 +1,7 @@
+Step 1: recieve PO rqsts in team shared inbox approx 180-220 per wk, owner John F in procuremnt
+Step 2: open Coupa app, chek budget code... wait sometimes code is invlid or missing from sheet (Owner: Accounts Team)
+Step 3: copypaste line item to sap ecc 6.0 tcode me51n, takes like 18 min each coz sap is laggy and drop downs freeze (Risk: human error typign vendor codes and misclasifying tax codes)
+Step 4: if po > $10,000 need 2 directors to ok via email, no automted trackin just fwd emails back n forth, owner Sarah K
+Step 5: cannot connect coupa to sap bcuz midleware broker team hasnt whitelissted our ip subnet (Blocker: netwrok security / Dave, stuck since Thursday)
+Step 6: token est: maybe 1900 in tokens and 500 out tokens per doc, costs pennies like $0.0008 vs paying 4 interns $3200 mo
+Step 7: sdd gaps: half the time vendors change bank acct numbers on invoice and no one checks till wire bounce, what is the verification rule??

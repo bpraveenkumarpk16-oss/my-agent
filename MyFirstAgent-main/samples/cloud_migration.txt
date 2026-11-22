@@ -1,0 +1,7 @@
+Step 1: IT Service Desk receives 620 employee incident tickets per week via Microsoft Teams bot and email inbox (Volume: 620 per week, Owner: Service Desk / Priya).
+Step 2: Tier-1 support agent categorizes ticket in ServiceNow, checks Active Directory for user group permissions, and resets MFA tokens (System: ServiceNow / Active Directory, takes 8 minutes per incident).
+Step 3: Password reset and VPN provisioning scripts have 22% failure rate due to cached Kerberos tickets on hybrid Azure AD laptops (Risk: repeated ticket re-openings and employee downtime).
+Step 4: Privileged access management requests require manager endorsement in SailPoint IdentityIQ before execution (Owner: IAM Team / Marcus).
+Step 5: Cloud database credential rotation cannot proceed because production database vault API has no service principal configured (Blocker: Cloud SecOps / Vikram).
+Step 6: Token Economics calculation: Agentic triage and self-service remediation uses ~1,600 input tokens and ~400 output tokens per ticket ($0.0006 per ticket vs $3.80 Tier-1 cost).
+Step 7: Conversational SDD Gap: Not enough information provided in SOP for VIP executive escalation pathways during regional outages.

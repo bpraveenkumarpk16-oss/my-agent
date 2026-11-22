@@ -1,0 +1,8 @@
+Step 1: Accounts Payable mailbox receives 450 vendor invoices daily in PDF and scanned TIFF format (Volume: 450 per day, Owner: Finance Operations / Sarah).
+Step 2: Accounts team manually extracts invoice number, PO number, line items, net amount, tax code, and vendor IBAN into SAP S/4HANA (System: SAP S/4HANA, takes 12 minutes per invoice across 6 analysts).
+Step 3: Rule-based OCR achieves only 74% accuracy because 18% of invoices have skewed tables or handwritten notes (Risk: high OCR error rate and manual rework cost).
+Step 4: Analysts match line items against PO Goods Receipts in Oracle DB; discrepancies over $50 require manual approval via ServiceNow (System: Oracle DB / ServiceNow, Owner: Dept Head).
+Step 5: Payment batch must be approved in the Treasury Banking Portal; portal enforces mandatory SMS OTP 2-Factor Authentication with no API access (Blocker: Security Policy / David, waiting on service account approval).
+Step 6: Token Economics calculation: Agentic LLM extraction requires ~2,200 input tokens and ~550 output tokens per invoice, totaling $0.0009 per document ($8.90/month) vs $4,200/month human labor.
+Step 7: Conversational SDD Gap: No written rule exists in the SOP for handling foreign currency conversion rates or split purchase orders.
+Step 8: Exception handling: Vendor disputes are escalated via email without standard SLA tracking (Owner: Vendor Relations Team).

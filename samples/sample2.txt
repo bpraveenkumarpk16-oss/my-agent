@@ -1,0 +1,7 @@
+Step 1: Workday HRIS generates 65 new hire employee profiles weekly upon receipt of signed offer letters (Volume: 65 per week, Owner: Talent Operations / Ravi).
+Step 2: IT coordinator creates corporate email and provisioned user profile in Microsoft Azure Active Directory (System: Workday / Azure AD, takes 15 minutes per employee).
+Step 3: Laptop hardware dispatch is triggered via Dell Premier Portal API; provisioning faces 12% delay due to out-of-stock docking stations (Risk: logistics hardware backlog delaying day-one readiness).
+Step 4: Departmental software licensing is assigned across Okta SSO and Jira Service Management based on job title matrices (System: Okta / Jira, Owner: IT Ops Lead / Jordan).
+Step 5: Physical office security badge creation is blocked because Lenel OnGuard access system requires manual card encoding with no REST or CLI endpoint (Blocker: Facilities Security / Tom).
+Step 6: Token Economics: Agentic onboarding pipeline consumes ~2,400 input tokens and ~600 output tokens per profile ($0.0011 per hire vs $8.50 coordinator labor time).
+Step 7: Conversational SDD Gap: Not enough information provided regarding temporary contractor profile lifecycle policies or seasonal re-hire reactivation.
