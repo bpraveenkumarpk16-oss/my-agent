@@ -17,6 +17,7 @@ KEYWORDS = {
 
 DAY = re.compile(r"^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*[:\-]\s*", re.I)
 STEP_PREFIX = re.compile(r"^\s*(?:step\s*\d+|[\d\.\-\*•\)]+)\s*[:\-]?\s*", re.I)
+PDF_NOISE = re.compile(r"^(?:page\s*\d+(?:\s*of\s*\d+)?|\d+|confidential\s+document.*|standard\s+operational\s+procedure\s*\(sop\)|version\s+control\.?)$", re.I)
 NAME_TO = re.compile(r"\b([A-Z][a-z]+) to follow up\b")
 NAME_START = re.compile(r"\b(?:Owner|System|Team|Policy)[:\s]+([A-Za-z0-9\/\s\-]+?)(?=[,\.\)]|$)")
 DATE = re.compile(r"\b(\d{1,2}\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*|Monday|Tuesday|Wednesday|Thursday|Friday|per day|per week|per month|daily|weekly|monthly)\b", re.I)
@@ -34,11 +35,15 @@ def _owner(line: str) -> str:
 def demo_analyse(notes: str) -> dict:
     """Return the same structure the AI model returns (see agent.py)."""
     items = []
+    seen = set()
     for raw in notes.splitlines():
         line = _clean(raw)
-        if not line:
+        if not line or len(line) < 12 or PDF_NOISE.match(line):
             continue
         low = line.lower()
+        if low in seen:
+            continue
+        seen.add(low)
         section = "Workflow"
         for name in ("Blockers", "Risks", "Token Economics", "Feasibility"):
             if any(w in low for w in KEYWORDS[name]):
@@ -47,6 +52,11 @@ def demo_analyse(notes: str) -> dict:
         d = DATE.search(line)
         impact = "High" if section == "Blockers" else "Medium" if section == "Risks" else ""
         items.append({"section": section, "text": line, "owner": _owner(line), "due": d.group(1) if d else "", "impact": impact})
+
+    if len(items) > 45:
+        priority = [i for i in items if i["section"] != "Workflow"]
+        workflow = [i for i in items if i["section"] == "Workflow"]
+        items = priority[:30] + workflow[: max(15, 45 - len(priority[:30]))]
 
     risks = [i for i in items if i["section"] == "Risks"]
     blockers = [i for i in items if i["section"] == "Blockers"]

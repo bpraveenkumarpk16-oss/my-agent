@@ -2,10 +2,12 @@
 
 Turns Automation Process SOP into Automation Process Insights for delivery and automation managers.
 """
+import io
 import os
 
 import pandas as pd
 import streamlit as st
+from pypdf import PdfReader
 
 from agent import run, to_markdown
 from demo import SECTIONS
@@ -70,6 +72,10 @@ else:
 
 SAMPLES = {
     "Invoice Processing & Vendor Reconciliation SOP": "sample_updates.txt",
+    "AMPNET Maturity: eRollover to SMSF ESA (PDF)": "samples/AMPNET Maturity Full eRollover to SMSF ESA Conventional Super MACRO.pdf",
+    "AMPNET Maturity: Member Payment Non-Super SPECTRA (PDF)": "samples/AMPNET Maturity Full Member Payment Conventional Non-Super SPECTRA.pdf",
+    "AMPNET Maturity: Member Payment Super MACRO (PDF)": "samples/AMPNET Maturity Full Member Payment Conventional Super MACRO (1).pdf",
+    "AMPNET Maturity: Investment Linked Super MACRO (PDF)": "samples/AMPNET Maturity Full Member Payment Investment Linked Super MACRO.pdf",
     "Sample 1: Customer Refund & Chargeback SOP (Normal)": "samples/sample1.txt",
     "Sample 2: Employee HR Onboarding & IT Provisioning (Normal)": "samples/sample2.txt",
     "Sample 3: Purchase Requisition & Coupa-SAP (Messy & Typos)": "samples/sample3.txt",
@@ -78,11 +84,22 @@ SAMPLES = {
 }
 
 
-def read(p):
+def extract_pdf_text(data: bytes) -> str:
+    """Extract selectable text from PDF bytes."""
+    reader = PdfReader(io.BytesIO(data))
+    pages = [(page.extract_text() or "").strip() for page in reader.pages]
+    return "\n\n".join(p for p in pages if p)
+
+
+@st.cache_data(show_spinner=False)
+def read(p: str) -> str:
     try:
+        if p.lower().endswith(".pdf"):
+            with open(p, "rb") as f:
+                return extract_pdf_text(f.read())
         with open(p, encoding="utf-8") as f:
             return f.read()
-    except OSError:
+    except Exception:
         return ""
 
 
@@ -94,11 +111,22 @@ left, right = st.columns([1, 1.35], gap="large")
 with left:
     pick = st.selectbox("Choose a sample SOP", list(SAMPLES))
     c1, c2 = st.columns(2)
-    if c1.button("📋 Load sample SOP", use_container_width=True):
+    if c1.button("📋 Load sample SOP", width="stretch"):
         st.session_state.updates = read(SAMPLES[pick])
-    up = c2.file_uploader("or upload an SOP file (.txt, .md)", type=["txt", "md", "csv"], label_visibility="collapsed")
+    up = c2.file_uploader("or upload an SOP file (.pdf, .txt, .md)", type=["pdf", "txt", "md", "csv"], label_visibility="collapsed")
     if up is not None and st.session_state.get("_uploaded") != up.name:
-        st.session_state.updates = up.read().decode("utf-8", errors="ignore")
+        raw_bytes = up.read()
+        if up.name.lower().endswith(".pdf"):
+            try:
+                extracted = extract_pdf_text(raw_bytes)
+            except Exception as err:
+                st.error(f"Could not read PDF file: {err}")
+                extracted = ""
+            if not extracted.strip():
+                st.warning("No selectable text found in this PDF. It may be scanned or image-only.")
+            st.session_state.updates = extracted
+        else:
+            st.session_state.updates = raw_bytes.decode("utf-8", errors="ignore")
         st.session_state._uploaded = up.name
     updates = st.text_area(
         "Automation Process Standard Operating Procedure (SOP)",
@@ -106,7 +134,7 @@ with left:
         height=330,
         placeholder="Paste your automation SOP steps, systems, transaction volumes, human hours, and exception rules here...",
     )
-    go = st.button("Generate Process Insights", type="primary", use_container_width=True)
+    go = st.button("Generate Process Insights", type="primary", width="stretch")
 
 with right:
     if go:
@@ -184,7 +212,7 @@ with right:
                             for i in reg
                         ]
                     ),
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                 )
             else:
@@ -217,7 +245,7 @@ with right:
                 )
 
         st.warning("⚠️ Always check this report against your source documents before using it: verify all generated facts, numbers, and systems.")
-        st.download_button("Download Process Insights Report", to_markdown(result), file_name="automation-process-insights.md", use_container_width=True)
+        st.download_button("Download Process Insights Report", to_markdown(result), file_name="automation-process-insights.md", width="stretch")
         st.caption("Review findings with your Solution Architect and Process Owner before finalizing the SDD.")
 
 st.markdown('<div class="footer">Built by Praveenkumar Balaji at Zero to Live, Future Proof India</div>', unsafe_allow_html=True)
